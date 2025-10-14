@@ -6,10 +6,12 @@ import toast from 'react-hot-toast';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AnimatedButton from '../components/AnimatedButton';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 export default function ServiceBooking() {
   const { type } = useParams<{ type: string }>();
   const navigate = useNavigate();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     date: '',
     time: '',
@@ -56,6 +58,10 @@ export default function ServiceBooking() {
       return;
     }
 
+    setIsModalOpen(true);
+  };
+
+  const handleConfirmBooking = () => {
     const booking = {
       id: Date.now().toString(),
       service: service.title,
@@ -70,6 +76,7 @@ export default function ServiceBooking() {
     const existingBookings = JSON.parse(localStorage.getItem('quickwash_bookings') || '[]');
     localStorage.setItem('quickwash_bookings', JSON.stringify([...existingBookings, booking]));
 
+    setIsModalOpen(false);
     toast.success('Booking confirmed successfully!');
     navigate('/bookings');
   };
@@ -210,6 +217,19 @@ export default function ServiceBooking() {
           </form>
         </motion.div>
       </div>
+
+      <ConfirmationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onConfirm={handleConfirmBooking}
+        bookingData={{
+          service: service.title,
+          date: formData.date,
+          time: formData.time,
+          address: formData.address,
+          notes: formData.notes,
+        }}
+      />
 
       <Footer />
     </div>

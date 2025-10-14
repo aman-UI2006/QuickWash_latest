@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AnimatedButton from '../components/AnimatedButton';
+import Avatar from '../components/Avatar';
 
 interface ProfilePageProps {
   setIsAuthenticated: (value: boolean) => void;
@@ -106,11 +107,11 @@ export default function ProfilePage({ setIsAuthenticated }: ProfilePageProps) {
                 whileHover={{ scale: 1.05 }}
                 className="relative inline-block"
               >
-                <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-xl mx-auto">
-                  <img
-                    src={formData.profileImage || 'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&w=400'}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
+                <div className="border-4 border-white shadow-xl mx-auto rounded-full overflow-hidden inline-block">
+                  <Avatar
+                    name={formData.name || 'Guest User'}
+                    image={formData.profileImage}
+                    size="xl"
                   />
                 </div>
                 <motion.button

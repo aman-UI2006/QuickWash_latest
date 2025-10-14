@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, X, Edit } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Rating from './Rating';
 
 interface Booking {
   id: string;
@@ -71,7 +72,7 @@ export default function BookingCard({ booking, onDelete }: BookingCardProps) {
           <span className="line-clamp-2">{booking.address}</span>
         </div>
 
-        {booking.status === 'pending' && (
+        {booking.status === 'pending' ? (
           <div className="flex space-x-3 pt-4">
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -91,6 +92,11 @@ export default function BookingCard({ booking, onDelete }: BookingCardProps) {
               <X className="h-4 w-4" />
               <span>Cancel</span>
             </motion.button>
+          </div>
+        ) : (
+          <div className="pt-4 border-t border-gray-200">
+            <p className="text-sm text-gray-600 mb-2">Rate your experience:</p>
+            <Rating bookingId={booking.id} />
           </div>
         )}
       </div>

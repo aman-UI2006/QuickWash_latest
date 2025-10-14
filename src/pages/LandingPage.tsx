@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Shirt, Home, Car, CheckCircle, Clock, Shield } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -7,6 +8,9 @@ import AnimatedButton from '../components/AnimatedButton';
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 500], [0, 150]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   const services = [
     {
@@ -52,14 +56,15 @@ export default function LandingPage() {
       <Navbar isAuthenticated={false} />
 
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-        <div className="absolute inset-0">
+        <motion.div style={{ y }} className="absolute inset-0">
           <img
             src="https://images.pexels.com/photos/5591581/pexels-photo-5591581.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Hero Background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-cyan-900/90"></div>
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-50/20 via-white/10 to-yellow-50/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/85 to-cyan-900/85"></div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
