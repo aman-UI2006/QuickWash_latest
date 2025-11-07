@@ -2,7 +2,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Droplets, User, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Avatar from './Avatar';
+import { getAuthUser } from '../utils/authLocal';
 
 interface NavbarProps {
   isAuthenticated?: boolean;
@@ -15,6 +15,7 @@ export default function Navbar({ isAuthenticated }: NavbarProps) {
   const [userImage, setUserImage] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
+  const user = getAuthUser();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,46 +70,72 @@ export default function Navbar({ isAuthenticated }: NavbarProps) {
           <div className="hidden md:flex items-center space-x-8">
             {isAuthenticated ? (
               <>
-                <NavLink
-                  to="/dashboard"
-                  className={({ isActive }) =>
-                    `text-gray-700 hover:text-blue-600 transition-colors relative ${
-                      isActive ? 'text-blue-600 font-semibold' : ''
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      Services
-                      {isActive && (
-                        <motion.div
-                          layoutId="navbar-indicator"
-                          className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
-                        />
+                {user?.role === 'customer' && (
+                  <>
+                    <NavLink
+                      to="/dashboard"
+                      className={({ isActive }) =>
+                        `text-gray-700 hover:text-blue-600 transition-colors relative ${
+                          isActive ? 'text-blue-600 font-semibold' : ''
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          Services
+                          {isActive && (
+                            <motion.div
+                              layoutId="navbar-indicator"
+                              className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
+                            />
+                          )}
+                        </>
                       )}
-                    </>
-                  )}
-                </NavLink>
-                <NavLink
-                  to="/bookings"
-                  className={({ isActive }) =>
-                    `text-gray-700 hover:text-blue-600 transition-colors relative ${
-                      isActive ? 'text-blue-600 font-semibold' : ''
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      My Bookings
-                      {isActive && (
-                        <motion.div
-                          layoutId="navbar-indicator"
-                          className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
-                        />
+                    </NavLink>
+                    <NavLink
+                      to="/my-bookings"
+                      className={({ isActive }) =>
+                        `text-gray-700 hover:text-blue-600 transition-colors relative ${
+                          isActive ? 'text-blue-600 font-semibold' : ''
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          My Bookings
+                          {isActive && (
+                            <motion.div
+                              layoutId="navbar-indicator"
+                              className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
+                            />
+                          )}
+                        </>
                       )}
-                    </>
-                  )}
-                </NavLink>
+                    </NavLink>
+                  </>
+                )}
+                {user?.role === 'provider' && (
+                  <NavLink
+                    to="/provider/bookings"
+                    className={({ isActive }) =>
+                      `text-gray-700 hover:text-blue-600 transition-colors relative ${
+                        isActive ? 'text-blue-600 font-semibold' : ''
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        Provider Bookings
+                        {isActive && (
+                          <motion.div
+                            layoutId="navbar-indicator"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
+                          />
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                )}
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -150,24 +177,39 @@ export default function Navbar({ isAuthenticated }: NavbarProps) {
             <div className="px-4 py-4 space-y-3">
               {isAuthenticated ? (
                 <>
-                  <NavLink
-                    to="/dashboard"
-                    className={({ isActive }) =>
-                      `block text-gray-700 hover:text-blue-600 ${isActive ? 'text-blue-600 font-semibold' : ''}`
-                    }
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Services
-                  </NavLink>
-                  <NavLink
-                    to="/bookings"
-                    className={({ isActive }) =>
-                      `block text-gray-700 hover:text-blue-600 ${isActive ? 'text-blue-600 font-semibold' : ''}`
-                    }
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    My Bookings
-                  </NavLink>
+                  {user?.role === 'customer' && (
+                    <>
+                      <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                          `block text-gray-700 hover:text-blue-600 ${isActive ? 'text-blue-600 font-semibold' : ''}`
+                        }
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Services
+                      </NavLink>
+                      <NavLink
+                        to="/my-bookings"
+                        className={({ isActive }) =>
+                          `block text-gray-700 hover:text-blue-600 ${isActive ? 'text-blue-600 font-semibold' : ''}`
+                        }
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        My Bookings
+                      </NavLink>
+                    </>
+                  )}
+                  {user?.role === 'provider' && (
+                    <NavLink
+                      to="/provider/bookings"
+                      className={({ isActive }) =>
+                        `block text-gray-700 hover:text-blue-600 ${isActive ? 'text-blue-600 font-semibold' : ''}`
+                      }
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Provider Bookings
+                    </NavLink>
+                  )}
                   <NavLink
                     to="/profile"
                     className={({ isActive }) =>

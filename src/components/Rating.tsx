@@ -7,7 +7,7 @@ interface RatingProps {
   bookingId: string;
 }
 
-export default function Rating({ bookingId }: RatingProps) {
+export default function Rating({ bookingId: _bookingId }: RatingProps) {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
 

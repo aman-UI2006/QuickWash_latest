@@ -1,0 +1,72 @@
+QuickWash - QA Acceptance Test Checklist
+=======================================
+
+Booking Flow Tests
+------------------
+[ ] Customer books a service → booking visible in My Bookings immediately
+[ ] Booking is listed in the assigned provider's Provider Bookings
+[ ] Provider clicks Confirm → status becomes confirmed in provider view immediately
+[ ] Provider clicks Mark Complete → status becomes completed in provider view immediately
+[ ] Customer My Bookings shows confirmed/completed after provider actions without page reload
+[ ] All changes persist after browser refresh (use localStorage)
+
+Role-based Access Control
+-------------------------
+[ ] Customers cannot access provider pages
+[ ] Providers cannot access customer-only pages
+[ ] Role selection on landing page works correctly
+[ ] User is redirected to appropriate dashboard based on role
+
+UI/UX Requirements
+------------------
+[ ] Action buttons are disabled while updateBookingStatus runs to prevent double clicks
+[ ] Success toasts appear after booking creation
+[ ] Error toasts appear when booking operations fail
+[ ] Confirm modal appears before marking bookings as Completed
+[ ] Status badges use consistent color scheme everywhere:
+    - Pending: Yellow
+    - Confirmed: Blue
+    - Completed: Green
+
+Modal Functionality
+-------------------
+[ ] Booking Details modal shows all relevant information
+[ ] Customer contact information is displayed correctly
+[ ] Booking details (service, date, time, price) are accurate
+[ ] Status can be changed from within the modal
+[ ] Confirmation dialog appears for Completed status changes
+
+Data Persistence
+----------------
+[ ] Bookings persist after browser refresh
+[ ] Demo data is seeded correctly in development mode
+[ ] No data loss when switching between views
+[ ] Status changes are immediately reflected across all views
+
+Cross-role Synchronization
+--------------------------
+[ ] Customer booking appears immediately in provider dashboard
+[ ] Provider status updates appear immediately in customer view
+[ ] No polling delays in status synchronization
+[ ] Context-based updates work without manual refresh
+
+Performance
+-----------
+[ ] No noticeable delays in booking creation
+[ ] Status updates are instantaneous
+[ ] Modal opens and closes smoothly
+[ ] Page transitions are流畅 (smooth)
+
+Responsive Design
+-----------------
+[ ] Layout adapts to mobile screens
+[ ] Booking cards display properly on all screen sizes
+[ ] Modal is usable on mobile devices
+[ ] Navigation works on touch devices
+
+Error Handling
+--------------
+[ ] App handles missing localStorage gracefully
+[ ] Error messages are user-friendly
+[ ] App recovers from network errors
+[ ] Invalid data is handled appropriately

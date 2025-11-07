@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Shirt, Home, Car, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ServiceCard from '../components/ServiceCard';
@@ -22,7 +23,7 @@ export default function Dashboard() {
       description: 'Professional washing, ironing, and dry cleaning at your doorstep',
       icon: Shirt,
       bgColor: 'bg-gradient-to-br from-blue-600 to-cyan-500',
-      link: '/service/laundry',
+      link: '/services/laundry',
       image: 'https://images.pexels.com/photos/5591581/pexels-photo-5591581.jpeg?auto=compress&cs=tinysrgb&w=800',
     },
     {
@@ -30,7 +31,7 @@ export default function Dashboard() {
       description: 'Deep cleaning and regular home maintenance services',
       icon: Home,
       bgColor: 'bg-gradient-to-br from-green-500 to-teal-500',
-      link: '/service/housekeeping',
+      link: '/services/housekeeping',
       image: 'https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=800',
     },
     {
@@ -38,7 +39,7 @@ export default function Dashboard() {
       description: 'Complete exterior and interior car cleaning services',
       icon: Car,
       bgColor: 'bg-gradient-to-br from-yellow-400 to-orange-500',
-      link: '/service/carwash',
+      link: '/services/carwash',
       image: 'https://images.pexels.com/photos/3843277/pexels-photo-3843277.jpeg?auto=compress&cs=tinysrgb&w=800',
     },
   ];
@@ -117,6 +118,29 @@ export default function Dashboard() {
               </motion.div>
             ))}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="bg-white rounded-2xl shadow-lg p-6 mb-8"
+          >
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Service Provider?</h2>
+            <p className="text-gray-600 mb-4">
+              Manage your bookings and services as a provider
+            </p>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link
+                to="/provider/bookings"
+                className="inline-block bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-shadow"
+              >
+                View Provider Dashboard
+              </Link>
+            </motion.div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}

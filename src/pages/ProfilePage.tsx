@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AnimatedButton from '../components/AnimatedButton';
 import Avatar from '../components/Avatar';
+import { useBookings } from '../context/BookingContext.jsx';
 
 interface ProfilePageProps {
   setIsAuthenticated: (value: boolean) => void;
@@ -14,6 +15,7 @@ interface ProfilePageProps {
 
 export default function ProfilePage({ setIsAuthenticated }: ProfilePageProps) {
   const navigate = useNavigate();
+  const { bookings } = useBookings();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -55,6 +57,11 @@ export default function ProfilePage({ setIsAuthenticated }: ProfilePageProps) {
     duration: Math.random() * 15 + 10,
     left: Math.random() * 100,
   }));
+
+  // Calculate booking statistics from the context
+  const totalBookings = bookings.length;
+  const pendingBookings = bookings.filter(b => b.status === 'pending').length;
+  const completedBookings = bookings.filter(b => b.status === 'completed').length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 relative overflow-hidden">
@@ -228,9 +235,9 @@ export default function ProfilePage({ setIsAuthenticated }: ProfilePageProps) {
             className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             {[
-              { label: 'Total Bookings', value: JSON.parse(localStorage.getItem('quickwash_bookings') || '[]').length, color: 'from-blue-600 to-cyan-500' },
-              { label: 'Pending', value: JSON.parse(localStorage.getItem('quickwash_bookings') || '[]').filter((b: any) => b.status === 'pending').length, color: 'from-yellow-400 to-orange-500' },
-              { label: 'Completed', value: JSON.parse(localStorage.getItem('quickwash_bookings') || '[]').filter((b: any) => b.status === 'completed').length, color: 'from-green-500 to-teal-500' },
+              { label: 'Total Bookings', value: totalBookings, color: 'from-blue-600 to-cyan-500' },
+              { label: 'Pending', value: pendingBookings, color: 'from-yellow-400 to-orange-500' },
+              { label: 'Completed', value: completedBookings, color: 'from-green-500 to-teal-500' },
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

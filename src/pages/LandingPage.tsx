@@ -1,16 +1,14 @@
-import { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Shirt, Home, Car, CheckCircle, Clock, Shield } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import AnimatedButton from '../components/AnimatedButton';
+import { setAuthUser } from '../utils/authLocal.ts';
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   const services = [
     {
@@ -100,14 +98,26 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
+            className="flex flex-col sm:flex-row justify-center gap-4 mt-8"
           >
-            <AnimatedButton
-              onClick={() => navigate('/auth')}
-              variant="success"
-              className="text-lg px-12 py-6"
+            <button
+              onClick={() => {
+                setAuthUser({ role: "customer" });
+                navigate('/dashboard');
+              }}
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
             >
-              Get Started Now
-            </AnimatedButton>
+              Continue as Customer
+            </button>
+            <button
+              onClick={() => {
+                setAuthUser({ role: "provider" });
+                navigate('/provider-dashboard');
+              }}
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-500 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+            >
+              Continue as Service Provider
+            </button>
           </motion.div>
 
           <motion.div
@@ -194,13 +204,26 @@ export default function LandingPage() {
             <p className="text-xl mb-8 opacity-90">
               Join thousands of satisfied customers enjoying hassle-free services
             </p>
-            <AnimatedButton
-              onClick={() => navigate('/auth')}
-              variant="success"
-              className="text-lg"
-            >
-              Book Your First Service
-            </AnimatedButton>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+              <button
+                onClick={() => {
+                  setAuthUser({ role: "customer" });
+                  navigate('/dashboard');
+                }}
+                className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+              >
+                Continue as Customer
+              </button>
+              <button
+                onClick={() => {
+                  setAuthUser({ role: "provider" });
+                  navigate('/provider-dashboard');
+                }}
+                className="px-8 py-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-500 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+              >
+                Continue as Service Provider
+              </button>
+            </div>
           </motion.div>
         </div>
       </section>

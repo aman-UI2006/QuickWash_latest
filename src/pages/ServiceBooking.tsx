@@ -7,6 +7,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import AnimatedButton from '../components/AnimatedButton';
 import ConfirmationModal from '../components/ConfirmationModal';
+// createBooking import removed as it's no longer used
+import { getAuthUser } from '../utils/authLocal.ts';
 
 export default function ServiceBooking() {
   const { type } = useParams<{ type: string }>();
@@ -17,6 +19,7 @@ export default function ServiceBooking() {
     time: '',
     address: '',
     notes: '',
+    providerId: '',
   });
 
   const serviceDetails = {
@@ -46,7 +49,7 @@ export default function ServiceBooking() {
   const service = serviceDetails[type as keyof typeof serviceDetails] || serviceDetails.laundry;
   const ServiceIcon = service.icon;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -58,27 +61,60 @@ export default function ServiceBooking() {
       return;
     }
 
+    if (!formData.providerId) {
+      toast.error('Please select a service provider');
+      return;
+    }
+
     setIsModalOpen(true);
   };
 
-  const handleConfirmBooking = () => {
-    const booking = {
-      id: Date.now().toString(),
-      service: service.title,
-      date: formData.date,
-      time: formData.time,
-      address: formData.address,
-      notes: formData.notes,
-      status: 'pending' as const,
-      image: service.image,
-    };
+  const handleConfirmBooking = async () => {
+    try {
+      const auth = getAuthUser();
+      
+      // Map providerId to provider name
+      const providerMap: Record<string, string> = {
+        "prov_1": "Sparkle Laundry",
+        "prov_2": "Express Clean Providers",
+        "prov_3": "Eco-Friendly Cleaning Co."
+      };
+      
+      const booking = {
+        customer: auth?.userName || "Demo Customer",
+        service: service.title,
+        location: formData.address,
+        date: formData.date,
+        time: formData.time,
+        price: 299, // Default price, would be calculated based on service in a real app
+        status: "Pending" as const,
+        provider: providerMap[formData.providerId || "prov_1"] || "Sparkle Laundry"
+      };
 
-    const existingBookings = JSON.parse(localStorage.getItem('quickwash_bookings') || '[]');
-    localStorage.setItem('quickwash_bookings', JSON.stringify([...existingBookings, booking]));
+      // Save to shared bookings data
+      const { addBooking } = await import('../api/bookingsData');
+      addBooking(booking);
+      
+      // Also save to existing localStorage for backward compatibility
+      const existingBookings = JSON.parse(localStorage.getItem('quickwash_bookings') || '[]');
+      const bookingForStorage = {
+        id: Date.now(),
+        service: service.title,
+        date: formData.date,
+        time: formData.time,
+        address: formData.address,
+        notes: formData.notes,
+        status: 'pending' as const,
+        image: service.image,
+      };
+      localStorage.setItem('quickwash_bookings', JSON.stringify([...existingBookings, bookingForStorage]));
 
-    setIsModalOpen(false);
-    toast.success('Booking confirmed successfully!');
-    navigate('/bookings');
+      setIsModalOpen(false);
+      toast.success('Booking confirmed successfully!');
+      navigate('/my-bookings');
+    } catch (error) {
+      toast.error('Failed to confirm booking');
+    }
   };
 
   return (
@@ -188,6 +224,23 @@ export default function ServiceBooking() {
                   className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-600 focus:outline-none transition-colors resize-none"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Service Provider
+              </label>
+              <select
+                name="providerId"
+                value={formData.providerId || ''}
+                onChange={handleInputChange}
+                className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-600 focus:outline-none transition-colors"
+              >
+                <option value="">Select a provider</option>
+                <option value="prov_1">QuickWash Premium Services</option>
+                <option value="prov_2">Express Clean Providers</option>
+                <option value="prov_3">Eco-Friendly Cleaning Co.</option>
+              </select>
             </div>
 
             <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6">
